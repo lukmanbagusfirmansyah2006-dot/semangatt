@@ -1,1 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anjing & Kue Ulang Tahun</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1d133a, #4e1f6e);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
 
+    .scene {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 24px;
+      padding: 24px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    svg {
+      width: 340px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Animasi ekor anjing bergoyang */
+    .tail {
+      transform-origin: 95px 155px;
+      animation: wag 0.45s ease-in-out infinite alternate;
+    }
+
+    @keyframes wag {
+      from { transform: rotate(-18deg); }
+      to { transform: rotate(22deg); }
+    }
+
+    /* Animasi anjing melompat pelan */
+    .dog-bounce {
+      animation: bounce 1.2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    /* Animasi api lilin berkedip */
+    .flame {
+      transform-origin: 245px 92px;
+      animation: flicker 0.25s infinite alternate;
+    }
+
+    @keyframes flicker {
+      from { transform: scale(1) rotate(-4deg); }
+      to { transform: scale(1.12) rotate(5deg); }
+    }
+
+    .caption {
+      margin-top: 12px;
+      font-size: 1rem;
+      color: #ffe082;
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <svg viewBox="0 0 360 240" role="img" aria-label="Animasi anjing dan kue ulang tahun">
+      <!-- Bayangan lantai -->
+      <ellipse cx="180" cy="212" rx="135" ry="12" fill="rgba(0,0,0,0.28)" />
+
+      <!-- Grup Anjing -->
+      <g class="dog-bounce">
+        <!-- Ekor -->
+        <path class="tail" d="M95 155 Q62 122 72 98" fill="none" stroke="#c68642" stroke-width="11" stroke-linecap="round" />
+
+        <!-- Badan -->
+        <ellipse cx="132" cy="166" rx="44" ry="30" fill="#d49653" />
+        <ellipse cx="138" cy="172" rx="26" ry="18" fill="#f3d5a5" />
+
+        <!-- Kaki -->
+        <rect x="102" y="185" width="12" height="24" rx="6" fill="#c68642" />
+        <rect x="150" y="185" width="12" height="24" rx="6" fill="#c68642" />
+
+        <!-- Kepala -->
+        <circle cx="155" cy="122" r="28" fill="#d49653" />
+        <!-- Telinga -->
+        <ellipse cx="132" cy="124" rx="10" ry="20" transform="rotate(18 132 124)" fill="#9e6228" />
+        <ellipse cx="178" cy="124" rx="10" ry="20" transform="rotate(-18 178 124)" fill="#9e6228" />
+
+        <!-- Mata & Hidung -->
+        <circle cx="146" cy="118" r="3.5" fill="#1e1330" />
+        <circle cx="165" cy="118" r="3.5" fill="#1e1330" />
+        <ellipse cx="155" cy="128" rx="5" ry="3.8" fill="#2b193d" />
+        <!-- Senyum & Lidah -->
+        <path d="M148 135 Q155 142 162 135" fill="none" stroke="#2b193d" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M153 138 Q155 149 159 138 Z" fill="#ff6f91" />
+      </g>
+
+      <!-- Kue Ulang Tahun -->
+      <g>
+        <!-- Piring -->
+        <ellipse cx="245" cy="198" rx="56" ry="11" fill="#eceff1" />
+        <ellipse cx="245" cy="196" rx="44" ry="7" fill="#cfd8dc" />
+
+        <!-- Badan Kue -->
+        <rect x="205" y="142" width="80" height="50" rx="10" fill="#ff80ab" />
+        <!-- Krim Atas -->
+        <path d="M205 148 Q215 158 225 148 Q235 158 245 148 Q255 158 265 148 Q275 158 285 148 L285 140 Q245 130 205 140 Z" fill="#fff8e1" />
+        <!-- Hiasan Meses -->
+        <circle cx="222" cy="166" r="3" fill="#ffd54f" />
+        <circle cx="245" cy="172" r="3" fill="#40c4ff" />
+        <circle cx="266" cy="164" r="3" fill="#69f0ae" />
+
+        <!-- Lilin -->
+        <rect x="241" y="102" width="8" height="32" rx="3" fill="#40c4ff" />
+        <!-- Api Lilin -->
+        <path class="flame" d="M245 78 Q254 91 245 101 Q236 91 245 78 Z" fill="#ffca28" />
+        <circle class="flame" cx="245" cy="93" r="3.5" fill="#fffde7" />
+      </g>
+    </svg>
+
+    <p class="caption">Selamat ulang tahun! Kue sudah siap!</p>
+  </div>
+</body>
+</html>
